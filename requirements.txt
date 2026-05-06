@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# ICD-10 RAG — pinned requirements
+# Python 3.10+
+#
+# Install everything:       pip install -r requirements.txt
+# API server only (lighter): pip install fastapi uvicorn pydantic redis pymilvus
+#                             transformers torch python-dotenv openai httpx
+# Training only (Colab):     install sections marked [TRAINING] and [CORE ML]
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Core ML ──────────────────────────────────────────────────────────────────
+torch==2.2.2
+torchvision==0.17.2
+torchaudio==2.2.2
+transformers==4.40.2
+tokenizers==0.19.1
+sentencepiece==0.2.0
+accelerate==0.30.1
+safetensors==0.4.3
+
+# ── QLoRA / PEFT (TRAINING) ───────────────────────────────────────────────────
+peft==0.11.1
+bitsandbytes==0.43.1
+trl==0.8.6
+
+# ── Vector DB ─────────────────────────────────────────────────────────────────
+pymilvus==2.4.4
+# pymilvus[model] pulls in sentence-transformers, spacy, etc.
+# Install with: pip install "pymilvus[model]==2.4.4"
+
+# ── Sparse / BM25 support (needed by pymilvus[model]) ────────────────────────
+scipy==1.13.1
+
+# ── Caching ───────────────────────────────────────────────────────────────────
+redis==5.0.6
+
+# ── API server ────────────────────────────────────────────────────────────────
+fastapi==0.111.1
+uvicorn[standard]==0.30.1
+pydantic==2.7.4
+
+# ── LLM client (vLLM OpenAI-compatible endpoint) ─────────────────────────────
+openai==1.35.3
+httpx==0.27.0
+
+# ── vLLM (EC2 / GPU host only — heavy, requires CUDA) ────────────────────────
+# vllm==0.5.0
+# Install separately on EC2: pip install vllm
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+ragas==0.1.14
+datasets==2.20.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.0
+tqdm==4.66.4
+python-dotenv==1.0.1
+huggingface_hub==0.23.4
